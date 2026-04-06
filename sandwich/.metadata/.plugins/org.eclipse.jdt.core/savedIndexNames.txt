@@ -1,0 +1,4 @@
+INDEX VERSION 1.134+C:\260312_501_workspace\eclipse-jee-2024-06-R-win32-x86_64\26.04.06.homework\sandwich\.metadata\.plugins\org.eclipse.jdt.core
+2724009043.index
+1713116059.index
+1865797976.index

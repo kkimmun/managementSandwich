@@ -1,0 +1,134 @@
+package com.kh.sandwich.view;
+
+import java.util.InputMismatchException;
+import java.util.List;
+import java.util.Scanner;
+
+import com.kh.sandwich.controller.SandwichController;
+import com.kh.sandwich.model.vo.Sandwich;
+
+public class SandwichView {
+	
+	private Scanner scan = new Scanner(System.in);
+	private SandwichController sc = new SandwichController();
+	
+	
+	public void mainMenu() {
+		while(true) {
+			System.out.println();
+			System.out.println("샌드위치 가게 관리 프로그램입니다.");
+			System.out.println("1. 샌드위치 정보 조회하기");
+			System.out.println("2. 새로운 샌드위치 추가하기");
+			System.out.println("3. 샌드위치 정보 수정하기");
+			System.out.println("4. 샌드위치 삭제하기");
+			System.out.println("5. 샌드위치 정보 파일로 출력하기");
+			System.out.println("6. 샌드위치 검색하기");
+			System.out.println("0. 프로그램 종료하기");
+			System.out.println();
+			System.out.print("어떤 기능을 이용하시겠어요 > ");
+			int menu = 0;
+
+			try {
+				menu = scan.nextInt();
+				scan.nextLine();
+			} catch(InputMismatchException e) {
+				System.out.println("숫자만 입력하세요.");
+				scan.nextLine();
+				continue;
+			}
+			switch(menu) {
+			case 1 : selectAll(); break;
+			case 2 : addSandwich();break;
+			case 3 :break;
+			case 4 : break;
+			case 5 :break;
+			case 6 :break;
+			case 0 : System.out.println("프로그램을 종료합니다."); scan.close(); return;
+			default : System.out.println("없는 메뉴 입니다. 다시 선택해주세요.");
+			}
+		}
+	
+	}
+
+
+	private void addSandwich() {
+		System.out.println();
+		System.out.print("등록할 샌드위치 이름을 입력해주세요 > ");
+		String name = scan.nextLine();
+		System.out.print("샌드위치의 재료들을 입력해주세요 > ");
+		String ingredients = scan.nextLine();
+		System.out.print("샌드위치의 가격을 입력해주세요 > ");
+		int price = 0;
+		try {
+			price = scan.nextInt();
+			scan.nextLine();
+		} catch (InputMismatchException e) {
+			scan.nextLine();
+			System.out.println("숫자만 입력 가능합니다.");
+			return;
+		}
+		System.out.print("샌드위치의 칼로리 입력해주세요 > ");
+		int calories = 0;
+		try {
+			calories = scan.nextInt();
+			scan.nextLine();
+		} catch (InputMismatchException e) {
+			scan.nextLine();
+			System.out.println("숫자만 입력 가능합니다.");
+			return;
+		}
+		
+		sc.addSandwich(new Sandwich(name, ingredients, price, calories));
+		
+		
+		
+	}
+
+
+	private void selectAll() {
+		
+		List<Sandwich> list = sc.selectAll();
+		
+		if(!list.isEmpty()) {
+			// 축구선수가 최소한 한 명은 있다.
+			System.out.println("샌드위치의 정보를 확인하세요!");
+			System.out.println();
+			for(Sandwich s : list) {
+				System.out.println("샌드위치의 정보 : ");
+				System.out.println("----------------------------");
+				System.out.println("샌드위치의 이름 : " + s.getName());
+				System.out.println("----------------------------");
+				System.out.println("재료 : " + s.getIngredients());
+				System.out.println("----------------------------");
+				System.out.println("가격 : " + s.getPrice());
+				System.out.println("----------------------------");
+				System.out.println("칼로리 : " + s.getCalorie() + "kcal");
+				System.out.println("----------------------------");
+				System.out.println();
+			}
+		} else {
+			// 축구선수가 한 명도 없다.
+			System.out.println("===============================");
+			System.out.println("샌드위치의 정보가 하나도 없습니다.");
+			System.out.println("===============================");
+		}
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+}

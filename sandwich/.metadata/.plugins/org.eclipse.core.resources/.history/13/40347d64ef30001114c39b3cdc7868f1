@@ -1,0 +1,9 @@
+package com.kh.sandwich.view;
+
+public class SandwichView {
+	
+	public void mainMenu() {
+		
+	}
+	
+}

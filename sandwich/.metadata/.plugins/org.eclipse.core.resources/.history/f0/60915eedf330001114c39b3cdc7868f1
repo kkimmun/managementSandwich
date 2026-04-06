@@ -1,0 +1,24 @@
+package com.kh.sandwich.controller;
+
+import java.util.List;
+
+import com.kh.sandwich.model.vo.Sandwich;
+import com.kh.sandwich.service.SandwichService;
+
+public class SandwichController {
+	
+	private SandwichService ss = new SandwichService();
+	
+	public List<Sandwich> selectAll(){
+		
+		List<Sandwich> list = ss.selectAll();
+		
+		return list;
+	}
+
+	public boolean addSandwich(Sandwich sandwich) {
+		// TODO Auto-generated method stub
+		return ss.addSandwich(sandwich);
+	}
+	
+}

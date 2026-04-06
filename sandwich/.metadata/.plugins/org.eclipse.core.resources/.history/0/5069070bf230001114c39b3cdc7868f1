@@ -1,0 +1,5 @@
+package com.kh.sandwich.model.dto;
+
+public class SandwichDto {
+
+}
